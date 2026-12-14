@@ -1,6 +1,6 @@
 /* Lưu toàn bộ app để dùng khi không có mạng.
  * Mỗi lần sửa nội dung, tăng số PHIEN_BAN để điện thoại tải bản mới. */
-const PHIEN_BAN = 'sotay-v5';
+const PHIEN_BAN = 'sotay-v6';
 const FILES = [
   './', 'index.html', 'manifest.webmanifest', 'css/app.css', 'js/ladder.js', 'js/app.js',
   'data/chung.js', 'data/lenh-1-co-ban.js', 'data/lenh-2-timer-dem.js', 'data/lenh-3-so-sanh-du-lieu.js',

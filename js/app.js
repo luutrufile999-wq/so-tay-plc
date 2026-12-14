@@ -97,13 +97,16 @@
         <a class="door" href="#/thiet-bi"><div class="big">🔧</div><h2>Theo thiết bị</h2><p>Cảm biến, relay/xi lanh, servo/step, biến tần, encoder, HMI, analog: nhớ nhanh, mạch thử, dò lỗi.</p></a>
         <a class="door" href="#/hoc"><div class="big">🎓</div><h2>Học từ đầu</h2><p>14 bài ngắn ôn lại nền tảng, theo một máy băng tải đơn giản.</p><span class="soon">Đang soạn — đợt 2</span></a>
       </div>
+      ${D.moi ? `<details class="fold moi" open><summary>🆕 Có gì mới ở bản ${esc(D.moi.ban)} <span class="muted small">(${esc(D.moi.ngay)})</span></summary>
+        <ul>${D.moi.cac.map(x => `<li><a href="${x.to}">${esc(x.t)}</a></li>`).join('')}</ul>
+        <p class="small muted" style="margin:0 1rem .7rem">Chi tiết từng chỗ sửa, kèm nguồn manual: <a href="${REPO}/blob/main/CHANGELOG.md" target="_blank" rel="noopener">nhật ký thay đổi trên GitHub</a>. Người thử: xin xem kỹ các phần này.</p></details>` : ''}
       <div class="strip">
         <a href="#/doi-chieu/dia-chi">⇄ Đổi địa chỉ FX3U → Xinje</a>
         <a href="#/doi-chieu/co">🚩 Cờ hệ thống M8000 → SM0</a>
         <a href="#/doi-chieu/bay">⚠ ${nBay + D.bay.length} bẫy khi chuyển hãng</a>
         ${fav.size ? `<a href="#/lenh?fav">★ Lệnh hay dùng của bạn (${fav.size})</a>` : ''}
       </div>
-      <div class="foot">Phiên bản đợt 1. Cú pháp Xinje đối chiếu theo <i>XD/XL Instruction Manual</i> và <i>Positioning Manual</i> của Xinje.
+      <div class="foot">Phiên bản đợt 1${D.moi ? ', bản ' + esc(D.moi.ban.split('–').pop()) : ''}. Cú pháp Xinje đối chiếu theo <i>XD/XL Instruction Manual</i> và <i>Positioning Manual</i> của Xinje.
       Cú pháp và số liệu FX3U đối chiếu theo manual Mitsubishi FX3U (Hardware, Programming, Positioning, Data Communication, Analog). Hãy kiểm tra lại trên máy thật trước khi chạy.
       <br>Bản đang thử nghiệm: thấy sai hoặc thiếu, xin <a href="${baoLoi('Góp ý chung: ')}" target="_blank" rel="noopener">📝 báo lỗi / góp ý</a> hoặc <a href="${REPO}/issues" target="_blank" rel="noopener">xem các lỗi đã báo</a>.</div>`;
   }

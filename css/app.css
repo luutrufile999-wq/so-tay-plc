@@ -282,3 +282,5 @@ details.fold li { margin: .3rem 0; }
   table.nho td.fxc::before { content: 'FX3U'; }
   table.nho td.xjc::before { content: 'XINJE XD'; }
 }
+details.fold.moi { border-color: var(--ok); background: var(--ok-soft); margin-top: 1rem; }
+details.fold.moi[open] > summary { border-bottom-color: var(--ok); }

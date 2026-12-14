@@ -32,3 +32,17 @@ SOTAY.baihoc = [
   { ten: 'Phát xung điều khiển servo/step', y: 'Đưa trục tới đúng vị trí.', lenh: ['plsv', 'drva', 'zrn'] },
   { ten: 'Giao tiếp HMI và Modbus', y: 'Đọc/ghi biến tần qua RS485.', lenh: ['modbus-ghi', 'modbus-doc'] }
 ];
+
+/* Ô "Có gì mới" trên trang chủ. Mỗi bản mới: sửa ban, ngay, cac. Chi tiết ghi trong CHANGELOG.md */
+SOTAY.moi = {
+  ban: 'v5–v6', ngay: '14–15/12/2026',
+  cac: [
+    { t: '7 trang Thiết bị thành tờ nhớ nhanh: bảng nhớ nhanh, 4 bước cho chạy, mạch thử, dò lỗi', to: '#/thiet-bi' },
+    { t: 'Trang mới: Analog & nhiệt độ', to: '#/thiet-bi/analog' },
+    { t: 'Bộ tính mm ⇄ xung, Modbus 4xxxx ⇄ Hex, quy đổi analog', to: '#/thiet-bi/servo' },
+    { t: 'Sửa: FX3U chạy Modbus phải dùng FX3U-485ADP-MB (card 485-BD không chạy)', to: '#/lenh/modbus-doc' },
+    { t: 'Sửa: Xinje phải bật Y10000 thì module analog mới đọc được', to: '#/lenh/analog' },
+    { t: 'Sửa: dải X/Y của FX3U (X0–X367) và XD3 (X0–X43, Y0–Y27)', to: '#/doi-chieu/dia-chi' },
+    { t: 'Sửa: PID FX3U tới 29 ô; nút Stop thường đóng; bẫy khi chép sang PLC nhái', to: '#/doi-chieu/bay' }
+  ]
+};

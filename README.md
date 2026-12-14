@@ -6,6 +6,9 @@
 > [Issues → New issue](https://github.com/luutrufile999-wq/so-tay-plc/issues/new?template=bao-loi.md)
 > (trong app, cuối mỗi trang lệnh có nút **📝 Báo lỗi**).
 
+**Bản mới nhất: v6 (15/12/2026).** Bản v5 nâng cấp 7 trang Thiết bị và sửa 7 lỗi số liệu so với bản đầu.
+Xem chi tiết từng chỗ đã sửa, kèm nguồn manual, trong [CHANGELOG.md](CHANGELOG.md).
+
 Ứng dụng web cài được lên điện thoại và máy tính (PWA). Dùng để học và tra lệnh PLC Mitsubishi FX3U và Xinje XD/XL. Cài xong thì dùng được cả khi không có mạng.
 
 ## Có gì trong đợt 1
@@ -70,6 +73,7 @@ Rồi mở `http://localhost:8765`.
   - `chung.js`: nhóm lệnh, danh sách bài học.
   - `thiet-bi.js`: 7 trang thiết bị và nút "Quên nhanh". Lệnh nào thuộc thiết bị nào khai ở `chinh` / `them` của từng thiết bị.
 - Sau mỗi lần sửa, mở `sw.js` và tăng số phiên bản (`sotay-v1` → `sotay-v2`). Như vậy điện thoại đã cài sẽ tải bản mới.
+- Ghi lại thay đổi vào `CHANGELOG.md`, và sửa ô "Có gì mới" (`SOTAY.moi` trong `data/chung.js`).
 
 ## Nguồn và độ tin cậy
 
