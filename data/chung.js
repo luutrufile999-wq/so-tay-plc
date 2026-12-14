@@ -35,7 +35,7 @@ SOTAY.baihoc = [
 
 /* Ô "Có gì mới" trên trang chủ. Mỗi bản mới: sửa ban, ngay, cac. Chi tiết ghi trong CHANGELOG.md */
 SOTAY.moi = {
-  ban: 'v5–v6', ngay: '14–15/12/2026',
+  ban: 'v5–v7', ngay: '14/12/2026',
   cac: [
     { t: '7 trang Thiết bị thành tờ nhớ nhanh: bảng nhớ nhanh, 4 bước cho chạy, mạch thử, dò lỗi', to: '#/thiet-bi' },
     { t: 'Trang mới: Analog & nhiệt độ', to: '#/thiet-bi/analog' },

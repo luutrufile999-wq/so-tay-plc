@@ -6,7 +6,7 @@
 > [Issues → New issue](https://github.com/luutrufile999-wq/so-tay-plc/issues/new?template=bao-loi.md)
 > (trong app, cuối mỗi trang lệnh có nút **📝 Báo lỗi**).
 
-**Bản mới nhất: v6 (15/12/2026).** Bản v5 nâng cấp 7 trang Thiết bị và sửa 7 lỗi số liệu so với bản đầu.
+**Bản mới nhất: v7 (14/12/2026).** Bản v5 nâng cấp 7 trang Thiết bị và sửa 7 lỗi số liệu so với bản đầu.
 Xem chi tiết từng chỗ đã sửa, kèm nguồn manual, trong [CHANGELOG.md](CHANGELOG.md).
 
 Ứng dụng web cài được lên điện thoại và máy tính (PWA). Dùng để học và tra lệnh PLC Mitsubishi FX3U và Xinje XD/XL. Cài xong thì dùng được cả khi không có mạng.

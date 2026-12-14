@@ -6,10 +6,11 @@ Ghi lại mỗi bản đã sửa và nâng cấp những gì. Số bản (v4, v5
 
 ---
 
-## v6: 15/12/2026
+## v6, v7: 14/12/2026
 
-- Thêm file nhật ký thay đổi này.
-- Trang chủ app có ô **"Có gì mới ở bản này"**, bấm vào là tới trang vừa sửa.
+- v6: thêm file nhật ký thay đổi này.
+- v6: trang chủ app có ô **"Có gì mới ở bản này"**, bấm vào là tới trang vừa sửa.
+- v7: sửa ngày ghi sai (15/12 → 14/12) trong ô "Có gì mới" và nhật ký.
 
 ---
 
