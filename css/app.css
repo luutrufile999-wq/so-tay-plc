@@ -242,3 +242,43 @@ mark { background: #fff1a8; color: inherit; padding: 0 .1em; border-radius: 3px;
 }
 .toast.show { opacity: 1; }
 .foot { margin-top: 2.5rem; font-size: .8rem; color: var(--muted); border-top: 1px solid var(--line); padding-top: .8rem; }
+
+/* ---------- Trang thiết bị: tờ nhớ nhanh ---------- */
+.lead { font-size: 1.02rem; margin: .2rem 0 .6rem; }
+.quick { display: flex; flex-wrap: wrap; gap: .4rem; align-items: center; margin: .5rem 0 1rem; padding: .6rem .7rem; background: var(--warn-soft); border: 1px solid var(--warn); border-radius: var(--r); }
+.quick a { background: var(--card); border: 1px solid var(--line); border-radius: 99px; padding: .3rem .7rem; font-size: .88rem; font-weight: 600; text-decoration: none; }
+table.nho tbody th { text-align: left; font-weight: 600; width: 24%; vertical-align: top; text-transform: none; letter-spacing: 0; font-size: .9rem; color: var(--ink); }
+table.nho thead th { width: auto; }
+table.nho td { vertical-align: top; }
+ol.steps { margin: .3rem 0; padding-left: 1.4rem; }
+ol.steps li { margin: .35rem 0; }
+details.fold { border: 1px solid var(--line); border-radius: var(--r); background: var(--card); margin: .8rem 0; }
+details.fold > summary { cursor: pointer; padding: .7rem .95rem; font-weight: 700; list-style-position: inside; }
+details.fold[open] > summary { border-bottom: 1px solid var(--line); }
+details.fold > ul { margin: .5rem 0; padding: 0 1rem 0 2.2rem; }
+details.fold li { margin: .3rem 0; }
+.dl { padding: .3rem .95rem .5rem; scroll-margin-top: 80px; }
+.dl + .dl { border-top: 1px dashed var(--line); }
+.dl h3 { margin: .5rem 0 .2rem; }
+.dl ol { margin: .2rem 0; padding-left: 1.3rem; }
+.dl.hit { background: var(--warn-soft); border-radius: 8px; }
+/* Bộ tính */
+.calc h3 { margin: 0 0 .5rem; }
+.flds { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: .5rem .8rem; }
+.fld { display: flex; flex-direction: column; font-size: .86rem; gap: .15rem; }
+.fld span { font-weight: 600; }
+.fld input { font: inherit; font-size: 1rem; padding: .4rem .55rem; border: 1px solid var(--line); border-radius: 8px; background: var(--card); color: inherit; }
+.fld small { color: var(--muted); }
+.calc .out { margin-top: .7rem; padding: .6rem .75rem; background: var(--soft); border-radius: 8px; font-size: 1.02rem; }
+.calc .out code { font-size: .85rem; }
+.calc .warn { margin-top: .4rem; color: var(--bad); font-weight: 600; }
+@media (max-width: 600px) {
+  table.nho thead { display: none; }
+  table.nho tbody tr { display: grid; grid-template-columns: 1fr 1fr; border-bottom: 1px solid var(--line); }
+  table.nho tbody th, table.nho td[colspan] { grid-column: 1 / -1; width: auto; border: 0; }
+  table.nho tbody th { padding-bottom: 0; }
+  table.nho td { border: 0; }
+  table.nho td.fxc::before, table.nho td.xjc::before { display: block; font-size: .72rem; font-weight: 700; letter-spacing: .04em; }
+  table.nho td.fxc::before { content: 'FX3U'; }
+  table.nho td.xjc::before { content: 'XINJE XD'; }
+}

@@ -43,6 +43,7 @@
   function baoLoi(tieuDe) {
     return REPO + '/issues/new?template=bao-loi.md&title=' + encodeURIComponent(tieuDe);
   }
+  function devOf(id) { return D.thietbi.filter(d => d.chinh.includes(id) || d.them.includes(id)); }
   function showFx() { return brand !== 'xj'; }
   function showXj() { return brand !== 'fx'; }
 
@@ -72,7 +73,7 @@
     if (p !== 'tim' && document.activeElement !== q) q.value = '';
     if (p === 'lenh' && a) pageCmd(a);
     else if (p === 'lenh') pageList();
-    else if (p === 'thiet-bi' && a) pageDevice(a);
+    else if (p === 'thiet-bi' && a) { pageDevice(a.split('/')[0], a.split('/')[1]); return; }
     else if (p === 'thiet-bi') pageDevices();
     else if (p === 'doi-chieu') pageCompare(a);
     else if (p === 'hoc') pageLearn();
@@ -93,7 +94,7 @@
       </section>
       <div class="grid g3">
         <a class="door" href="#/lenh"><div class="big">📘</div><h2>Tra lệnh</h2><p>${D.lenh.length} lệnh hay dùng, xếp theo chức năng. Mỗi lệnh có cú pháp hai hãng, ví dụ và lỗi hay gặp.</p></a>
-        <a class="door" href="#/thiet-bi"><div class="big">🔧</div><h2>Theo thiết bị</h2><p>Servo/step, biến tần, encoder, cảm biến, relay/xi lanh, HMI: cần lệnh gì.</p></a>
+        <a class="door" href="#/thiet-bi"><div class="big">🔧</div><h2>Theo thiết bị</h2><p>Cảm biến, relay/xi lanh, servo/step, biến tần, encoder, HMI, analog: nhớ nhanh, mạch thử, dò lỗi.</p></a>
         <a class="door" href="#/hoc"><div class="big">🎓</div><h2>Học từ đầu</h2><p>14 bài ngắn ôn lại nền tảng, theo một máy băng tải đơn giản.</p><span class="soon">Đang soạn — đợt 2</span></a>
       </div>
       <div class="strip">
@@ -103,7 +104,7 @@
         ${fav.size ? `<a href="#/lenh?fav">★ Lệnh hay dùng của bạn (${fav.size})</a>` : ''}
       </div>
       <div class="foot">Phiên bản đợt 1. Cú pháp Xinje đối chiếu theo <i>XD/XL Instruction Manual</i> và <i>Positioning Manual</i> của Xinje.
-      Cú pháp FX3U theo quy ước lệnh của Mitsubishi FX3U (GX Works2). Hãy kiểm tra lại trên máy thật trước khi chạy.
+      Cú pháp và số liệu FX3U đối chiếu theo manual Mitsubishi FX3U (Hardware, Programming, Positioning, Data Communication, Analog). Hãy kiểm tra lại trên máy thật trước khi chạy.
       <br>Bản đang thử nghiệm: thấy sai hoặc thiếu, xin <a href="${baoLoi('Góp ý chung: ')}" target="_blank" rel="noopener">📝 báo lỗi / góp ý</a> hoặc <a href="${REPO}/issues" target="_blank" rel="noopener">xem các lỗi đã báo</a>.</div>`;
   }
 
@@ -179,7 +180,7 @@
     if (showXj()) sides.push(side(c, 'xj'));
     const cl = { bay: 'bay', khac: 'khac', giong: 'giong', 'chi-fx': 'chi', 'chi-xj': 'chi' }[c.nhan];
     const exs = c.vidu ? (Array.isArray(c.vidu) ? c.vidu : [c.vidu]) : [];
-    const devs = (c.tb || []).map(t => D.thietbi.find(d => d.id === t)).filter(Boolean);
+    const devs = devOf(c.id);
     app.innerHTML = `
       <div class="crumb"><a href="#/lenh">Tra lệnh</a> › ${esc(g ? g.ten : '')}</div>
       <div class="cmd-head">
@@ -299,27 +300,113 @@
     document.title = 'Theo thiết bị — Sổ tay PLC';
     app.innerHTML = `<h1>Theo thiết bị</h1>
       <p class="muted">Chọn thiết bị bạn đang làm việc, sổ tay gom sẵn các lệnh cần dùng.</p>
-      <div class="grid g3">${D.thietbi.map(d => {
-        const n = D.lenh.filter(c => (c.tb || []).includes(d.id)).length;
-        return `<a class="door" href="#/thiet-bi/${d.id}"><div class="big">${d.icon}</div><h2>${esc(d.ten)}</h2><p>${esc(d.gom)}</p><p class="small" style="margin-top:.4rem">${n} lệnh</p></a>`;
-      }).join('')}</div>`;
+      <div class="quick"><b>⚡ Quên nhanh:</b>${D.quennhanh.map(x => `<a href="#/thiet-bi/${x.to}">${esc(x.t)}</a>`).join('')}</div>
+      <div class="grid g3">${D.thietbi.map(d =>
+        `<a class="door" href="#/thiet-bi/${d.id}"><div class="big">${d.icon}</div><h2>${esc(d.ten)}</h2><p>${esc(d.gom)}</p><p class="small" style="margin-top:.4rem">${d.chinh.length} lệnh chính${d.tinh ? ' · có bộ tính' : ''}</p></a>`).join('')}</div>`;
   }
-  function pageDevice(id) {
+  function nhoRows(d) {
+    const fx = showFx(), xj = showXj();
+    return d.nho.map(r => {
+      if (r.c) return `<tr><th>${rich(r.t)}</th><td colspan="${fx && xj ? 2 : 1}">${rich(r.c)}</td></tr>`;
+      return `<tr><th>${rich(r.t)}</th>${fx ? `<td class="fxc">${rich(r.fx)}</td>` : ''}${xj ? `<td class="xjc">${rich(r.xj)}</td>` : ''}</tr>`;
+    }).join('');
+  }
+  function pageDevice(id, open) {
     const d = D.thietbi.find(x => x.id === id);
     if (!d) { pageDevices(); return; }
     document.title = d.ten + ' — Sổ tay PLC';
-    const cmds = D.lenh.filter(c => (c.tb || []).includes(d.id));
-    const order = (d.thu_tu || []);
-    cmds.sort((a, b) => (order.indexOf(a.id) + 1 || 99) - (order.indexOf(b.id) + 1 || 99));
+    const fx = showFx(), xj = showXj();
+    const chips = ids => ids.filter(x => byId[x]);
+    const lenhChinh = chips(d.chinh).map(x => byId[x]);
+    const isOpen = open && d.doloi.some(z => z.id === open);
     app.innerHTML = `<div class="crumb"><a href="#/thiet-bi">Thiết bị</a></div>
       <h1>${d.icon} ${esc(d.ten)}</h1>
-      <div class="card"><p style="margin-top:0">${rich(d.la_gi)}</p>
-        <h3>Nối vào PLC thế nào</h3><ul>${d.noi.map(x => `<li>${rich(x)}</li>`).join('')}</ul>
-        ${d.luu_y ? `<h3>Lưu ý</h3><ul>${d.luu_y.map(x => `<li>${rich(x)}</li>`).join('')}</ul>` : ''}
-      </div>
-      <h2>Lệnh dùng cho ${esc(d.ten.toLowerCase())}</h2>
-      <div class="list">${cmds.map(cmdItem).join('')}</div>
-      <div class="card" style="margin-top:1rem"><b>Sắp có:</b> <span class="muted">mẫu mạch hoàn chỉnh (đợt 2) và sơ đồ đấu dây (đợt 3).</span></div>`;
+      <p class="lead">${rich(d.la_gi)}</p>
+      ${d.tinh ? `<div class="card calc" id="calc"></div>` : ''}
+      <h2>🧠 Nhớ nhanh</h2>
+      <div class="tbl-wrap"><table class="tb nho">${fx && xj ? '<thead><tr><th></th><th class="fxc">FX3U</th><th class="xjc">Xinje XD</th></tr></thead>' : ''}<tbody>${nhoRows(d)}</tbody></table></div>
+      ${d.tq && fx ? `<div class="callout tq"><h3>PLC FX3U Trung Quốc (KW3U, KK3U…)</h3><ul>${d.tq.map(x => `<li>${rich(x)}</li>`).join('')}</ul><p class="muted small">Theo manual KW3U. Loại khác xem manual đi kèm máy.</p></div>` : ''}
+      <h2>✅ 4 bước cho chạy</h2>
+      <ol class="steps">${d.buoc.map(x => `<li>${rich(x)}</li>`).join('')}</ol>
+      ${exampleHtml(d, d.mach, 0)}
+      <h2>📘 Lệnh chính</h2>
+      <div class="list">${lenhChinh.map(cmdItem).join('')}</div>
+      ${d.them.length ? `<p class="small muted">Xem thêm khi làm nâng cao: ${chips(d.them).map(x => `<a href="#/lenh/${x}">${esc(byId[x].ten)}</a>`).join(' · ')}</p>` : ''}
+      <details class="fold"><summary>⚠ Đấu dây & bẫy hay quên</summary><ul>${d.dauday.map(x => `<li>${rich(x)}</li>`).join('')}</ul></details>
+      <details class="fold"${isOpen ? ' open' : ''}><summary>🔍 Không chạy? Dò lỗi theo thứ tự</summary>
+        ${d.doloi.map(z => `<div class="dl${z.id === open ? ' hit' : ''}" id="dl-${z.id}"><h3>${esc(z.hoi)}</h3><ol>${z.b.map(x => `<li>${rich(x)}</li>`).join('')}</ol></div>`).join('')}
+      </details>
+      <div class="foot">Nguồn đối chiếu: ${esc(d.nguon)} (số trang là thứ tự trang trong file PDF).
+      <br>Thấy sai hoặc thiếu? <a href="${baoLoi('[thiet-bi/' + d.id + '] ' + d.ten)}" target="_blank" rel="noopener">📝 Báo lỗi trên GitHub</a></div>`;
+    app.querySelectorAll('[data-copy]').forEach(b => b.addEventListener('click', () => copy(b.dataset.copy)));
+    mountExample(d, d.mach, 0);
+    if (d.tinh) mountCalc(d.tinh, $('#calc'));
+    if (isOpen) { const el = $('#dl-' + open); setTimeout(() => el.scrollIntoView({ block: 'start' }), 0); }
+    else window.scrollTo(0, 0);
+  }
+
+  /* ---------- Bộ tính nhỏ ---------- */
+  function num(v) { const n = parseFloat(String(v).replace(',', '.')); return isFinite(n) ? n : 0; }
+  function fmt(n, d) { return Number(n).toLocaleString('vi-VN', { maximumFractionDigits: d == null ? 2 : d }); }
+  function field(id, label, val, unit) {
+    return `<label class="fld"><span>${label}</span><input id="${id}" inputmode="decimal" value="${val}"><small>${unit || ''}</small></label>`;
+  }
+  function mountCalc(kind, el) {
+    if (kind === 'xung') {
+      el.innerHTML = `<h3>🧮 Đổi mm ⇄ xung</h3><div class="flds">
+        ${field('c-mm', 'Quãng đường', 10, 'mm')}${field('c-pitch', 'Bước vít me / chu vi puly', 5, 'mm mỗi vòng')}
+        ${field('c-ppr', 'Số xung / vòng (cài trên driver)', 1000, 'xung')}${field('c-gear', 'Tỉ số hộp số (động cơ : trục)', 1, 'vòng')}
+        ${field('c-v', 'Tốc độ muốn chạy', 20, 'mm/s')}</div><div class="out" id="c-out"></div>`;
+      const run = () => {
+        const mm = num($('#c-mm').value), pitch = num($('#c-pitch').value), ppr = num($('#c-ppr').value), gear = num($('#c-gear').value) || 1, v = num($('#c-v').value);
+        const perMm = pitch ? ppr * gear / pitch : 0;
+        const p = Math.round(mm * perMm), f = Math.round(v * perMm);
+        $('#c-out').innerHTML = pitch ? `Số xung: <b>${fmt(p, 0)}</b> · Tần số: <b>${fmt(f, 0)} Hz</b> · 1 xung = ${fmt(1 / perMm, 4)} mm
+          <div class="small muted">Xinje: <code>DRVI K${p} K${f} K100 Y0 Y4</code> · FX3U: <code>DDRVI K${p} K${f} Y0 Y4</code></div>
+          ${f > 100000 ? '<div class="warn">⚠ Quá 100 kHz: vượt khả năng Y0 của FX3U và XD3 thường. Giảm tốc độ hoặc giảm số xung/vòng.</div>' : ''}` : 'Nhập bước vít me.';
+      };
+      el.addEventListener('input', run); run();
+    } else if (kind === 'hex') {
+      el.innerHTML = `<h3>🧮 Đổi địa chỉ Modbus 4xxxx ⇄ Hex</h3><div class="flds">
+        ${field('c-4x', 'Địa chỉ kiểu 4xxxx (trong manual)', 40101, '')}${field('c-hex', 'Hoặc nhập Hex', '', 'ví dụ 2001')}${field('c-dec', 'Hoặc nhập thập phân', '', '')}</div><div class="out" id="c-out"></div>`;
+      const show = n => {
+        if (!(n >= 0) || n > 65535) { $('#c-out').textContent = 'Địa chỉ phải từ 0 đến 65535.'; return; }
+        const h = n.toString(16).toUpperCase();
+        $('#c-out').innerHTML = `Thập phân: <b>K${n}</b> · Hex: <b>H${h}</b>
+          <div class="small muted">Xinje: <code>REGR K1 H${h} K1 D20 K2</code> · FX3U: <code>ADPRW H1 H3 H${h} K1 D20</code></div>`;
+      };
+      el.addEventListener('input', e => {
+        const t = e.target.id, v = e.target.value.trim();
+        if (!v) return;
+        if (t === 'c-4x') { $('#c-hex').value = ''; $('#c-dec').value = ''; const n = parseInt(v, 10); show(n >= 40001 ? n - 40001 : NaN); }
+        if (t === 'c-hex') { $('#c-4x').value = ''; $('#c-dec').value = ''; show(/^[0-9a-f]+$/i.test(v.replace(/^h/i, '')) ? parseInt(v.replace(/^h/i, ''), 16) : NaN); }
+        if (t === 'c-dec') { $('#c-4x').value = ''; $('#c-hex').value = ''; show(/^\d+$/.test(v) ? parseInt(v, 10) : NaN); }
+      });
+      show(40101 - 40001);
+      el.insertAdjacentHTML('beforeend', '<p class="small muted">Quy ước thường gặp: 40001 là thanh ghi đầu tiên (địa chỉ 0). Một số hãng ghi thẳng địa chỉ Hex (ví dụ 2001H) thì nhập vào ô Hex.</p>');
+    } else if (kind === 'analog') {
+      const presets = [['Xinje XD-E4AD (0–16383)', 0, 16383], ['FX3U-4AD, 4–20 mA (0–16000)', 0, 16000], ['KW3U trên bo (0–4000)', 0, 4000]];
+      el.innerHTML = `<h3>🧮 Quy đổi analog ra giá trị thật</h3>
+        <div class="pills">${presets.map((p, i) => `<button class="pill${i ? '' : ' on'}" data-p="${i}">${p[0]}</button>`).join('')}</div><div class="flds">
+        ${field('c-r0', 'Số thô nhỏ nhất', 0, '')}${field('c-r1', 'Số thô lớn nhất', 16383, '')}
+        ${field('c-e0', 'Giá trị thật nhỏ nhất', 0, 'ví dụ 0 bar')}${field('c-e1', 'Giá trị thật lớn nhất', 10, 'ví dụ 10 bar')}
+        ${field('c-raw', 'Số thô đang đọc', 8192, '')}</div><div class="out" id="c-out"></div>`;
+      const run = () => {
+        const r0 = num($('#c-r0').value), r1 = num($('#c-r1').value), e0 = num($('#c-e0').value), e1 = num($('#c-e1').value), raw = num($('#c-raw').value);
+        if (r1 === r0) { $('#c-out').textContent = 'Số thô lớn nhất phải khác nhỏ nhất.'; return; }
+        const val = e0 + (raw - r0) * (e1 - e0) / (r1 - r0);
+        const span = r1 - r0;
+        $('#c-out').innerHTML = `Giá trị thật: <b>${fmt(val, 3)}</b>
+          <div class="small muted">Trong PLC (ra 0–1000 để giữ một chữ số lẻ): <code>MUL D0 K1000 D100</code> rồi <code>DDIV D100 K${span} D110</code>${r0 ? ` (trừ trước <code>SUB D0 K${r0} D0</code>)` : ''}. Sau đó đổi 0–1000 ra ${fmt(e0)}–${fmt(e1)} theo cùng cách.</div>`;
+      };
+      el.addEventListener('click', e => {
+        const b = e.target.closest('[data-p]'); if (!b) return;
+        const p = presets[+b.dataset.p];
+        el.querySelectorAll('[data-p]').forEach(x => x.classList.toggle('on', x === b));
+        $('#c-r0').value = p[1]; $('#c-r1').value = p[2]; run();
+      });
+      el.addEventListener('input', run); run();
+    }
   }
 
   /* ---------- Đối chiếu ---------- */
@@ -383,11 +470,13 @@
     }).sort((a, b) => b.sc - a.sc).map(x => x.c);
     const rows = pick(D.diachi.concat(D.co), r => norm(r.fx + ' ' + r.xj + ' ' + r.y));
     const devs = pick(D.thietbi, d => norm(d.ten + ' ' + d.gom + ' ' + (d.tu || '')));
+    const fixes = pick(D.thietbi.flatMap(d => d.doloi.map(z => ({ d: d, z: z }))), x => norm(x.d.ten + ' ' + x.z.hoi + ' ' + x.z.b.join(' ')));
     let html = `<h1>Kết quả cho "${esc(raw)}"</h1>`;
     if (devs.length) html += `<div class="res-sec">Thiết bị</div><div class="rel">${devs.map(d => `<a href="#/thiet-bi/${d.id}">${d.icon} ${esc(d.ten)}</a>`).join('')}</div>`;
+    if (fixes.length) html += `<div class="res-sec">Dò lỗi</div><div class="rel">${fixes.slice(0, 8).map(x => `<a href="#/thiet-bi/${x.d.id}/${x.z.id}">${x.d.icon} ${esc(x.z.hoi)}</a>`).join('')}</div>`;
     if (rows.length) html += `<div class="res-sec">Địa chỉ & cờ hệ thống</div><div class="tbl-wrap"><table class="tb"><thead><tr><th>FX3U</th><th>Xinje</th><th>Ý nghĩa</th></tr></thead><tbody>${rows.slice(0, 12).map(r => `<tr class="${r.bay ? 'bay' : ''}"><td class="m fxc">${esc(r.fx)}</td><td class="m xjc">${esc(r.xj)}</td><td>${rich(r.y)}</td></tr>`).join('')}</tbody></table></div>`;
     if (cmds.length) html += `<div class="res-sec">Lệnh (${cmds.length})</div><div class="list">${cmds.map(cmdItem).join('')}</div>`;
-    if (!cmds.length && !rows.length && !devs.length) html += `<div class="empty">Không tìm thấy. Thử gõ ngắn hơn, ví dụ <b>timer</b>, <b>dem</b>, <b>xung</b>, <b>M8000</b>.</div>`;
+    if (!cmds.length && !rows.length && !devs.length && !fixes.length) html += `<div class="empty">Không tìm thấy. Thử gõ ngắn hơn, ví dụ <b>timer</b>, <b>dem</b>, <b>xung</b>, <b>M8000</b>.</div>`;
     app.innerHTML = html;
   }
 

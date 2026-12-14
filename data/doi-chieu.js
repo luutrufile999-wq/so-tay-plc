@@ -1,7 +1,7 @@
 /* Bảng đối chiếu địa chỉ, cờ hệ thống, bẫy, thao tác phần mềm */
 SOTAY.diachi = [
-  { fx: 'X0–X377', xj: 'X0–X77 (XD3)', y: 'Ngõ vào. Cả hai đều đánh số **bát phân** (không có X8, X9). Module mở rộng Xinje: X10000…' },
-  { fx: 'Y0–Y377', xj: 'Y0–Y77 (XD3)', y: 'Ngõ ra, bát phân. **XD3-16T-E chỉ có Y0–Y7.** Module mở rộng Xinje: Y10000…' },
+  { fx: 'X0–X367', xj: 'X0–X43 (XD3 lớn nhất)', y: 'Ngõ vào. Cả hai đều đánh số **bát phân** (không có X8, X9). **XD3-16T-E chỉ có X0–X7.** Module mở rộng Xinje: X10000…' },
+  { fx: 'Y0–Y367', xj: 'Y0–Y27 (XD3 lớn nhất)', y: 'Ngõ ra, bát phân. **XD3-16T-E chỉ có Y0–Y7.** Module mở rộng Xinje: Y10000…' },
   { fx: 'M0–M499', xj: 'M0–M7999', y: 'Bit phụ, mất khi mất điện' },
   { fx: 'M500–M7679', xj: 'HM0–HM959', y: 'Bit **giữ khi mất điện**', bay: true },
   { fx: 'S0–S4095', xj: 'S0–S1023 / HS0–HS127', y: 'Bit trạng thái cho STL. HS giữ khi mất điện' },
@@ -51,7 +51,8 @@ SOTAY.bay = [
   { ten: 'Chân chiều quay không nằm trong PLSF', y: '`DPLSV D0 Y0 Y4` → `PLSF D0 K1 Y0`. Chân chiều Y4 phải cài trong PLC Config → Pulse, nếu không động cơ chỉ quay một chiều.', lenh: 'plsv' },
   { ten: 'Timer có thêm đơn vị', y: '`OUT T0 K50` → `TMR T0 K50 K100`. Đơn vị nằm trong lệnh, không nằm trong số timer.', lenh: 'tmr' },
   { ten: 'Phím tắt sườn lên khác', y: 'GX Works2: Shift+F7/F8 là sườn lên/xuống. XDPPro: Shift+F5/F6 là sườn, còn Shift+F7/F8 là SET/RST.', lenh: 'suon' },
-  { ten: 'Máy dùng PLC FX3U Trung Quốc (KW3U, KK3U…)', y: 'Lập trình bằng GX Works2 như FX3U, nhưng **vùng giữ khi mất điện hẹp hơn** (D200–D1999, M500–M999), có sẵn analog (D6030…) và RS485. Khi chuyển chương trình, kiểm tra lại các thanh ghi thông số.', lenh: 'giu-mat-dien' },
+  { ten: 'Máy dùng PLC FX3U Trung Quốc (KW3U, KK3U…)', y: 'Lập trình bằng GX Works2 như FX3U, nhưng **vùng giữ khi mất điện hẹp hơn** (KW3U: D200–D1999, M500–M999), có sẵn analog (D6030…) và RS485. Khi chuyển chương trình, kiểm tra lại các thanh ghi thông số.', lenh: 'giu-mat-dien' },
+  { ten: 'Chép chương trình giữa FX3U thật và PLC nhái', y: 'Mỗi hãng nhái khác nhau. Trước khi chép, **đọc nhãn máy và manual đi kèm**, kiểm tra 5 thứ: (1) **vùng giữ** khi mất điện; (2) **analog** có sẵn ở thanh ghi nào; (3) **cổng RS485** và cách cài (KW3U: D8400/D8401, FX3U thật: adapter 485ADP-MB); (4) **tần số xung, tăng/giảm tốc** (KW3U gộp D8348, FX3U thật tách D8348/D8349); (5) **tần số đếm tốc độ cao** (KW3U 20 kHz, FX3U thật C251 tới 50 kHz).', lenh: 'co-xung' },
   { ten: 'STL đóng từng bước', y: 'FX3U kết thúc khối STL bằng một `RET`. Xinje mỗi bước đóng bằng `STLE`.', lenh: 'stl' }
 ];
 

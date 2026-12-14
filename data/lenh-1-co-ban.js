@@ -1,7 +1,7 @@
 /* Nhóm: tiếp điểm, cuộn dây, sườn */
 SOTAY.lenh.push(
 {
-  id: 'ld-out', nhom: 'co-ban', muc: 'co-ban', nhan: 'giong', tb: ['vao', 'ra'],
+  id: 'ld-out', nhom: 'co-ban', muc: 'co-ban', nhan: 'giong',
   ten: 'Tiếp điểm & cuộn dây (LD, LDI, OUT)',
   tom: 'Tiếp điểm là "công tắc" trong chương trình, cuộn dây là "bóng đèn". Tiếp điểm đóng thì dòng điện chạy tới cuộn dây và cuộn dây bật.',
   hieu: 'Mỗi dòng ladder đọc từ trái sang phải, giống một mạch điện: thanh nguồn bên trái → các tiếp điểm → cuộn dây bên phải. `LD` mở đầu dòng bằng tiếp điểm **thường mở** (có tín hiệu mới đóng). `LDI` mở đầu bằng tiếp điểm **thường đóng** (có tín hiệu thì mở ra). `OUT` là cuộn dây: dòng điện tới thì ON, mất thì OFF.',
@@ -22,7 +22,7 @@ SOTAY.lenh.push(
   lq: ['and-or', 'set-rst', 'suon'], tu: ['tiep diem', 'cuon day', 'thuong mo', 'thuong dong', 'contact', 'coil', 'bat den'], ma: ['LD', 'LDI', 'OUT']
 },
 {
-  id: 'and-or', nhom: 'co-ban', muc: 'co-ban', nhan: 'giong', tb: ['vao', 'ra'],
+  id: 'and-or', nhom: 'co-ban', muc: 'co-ban', nhan: 'giong',
   ten: 'Nối tiếp, song song & mạch tự giữ (AND, ANI, OR, ORI)',
   tom: 'Nối tiếp = điều kiện **VÀ** (phải đủ cả hai). Song song = điều kiện **HOẶC** (một trong hai là được). Mạch tự giữ dùng song song để động cơ chạy tiếp khi đã thả nút.',
   fx: { lenh: 'LD X0 · OR Y0 · ANI X1 · OUT Y0', cu: 'AND/ANI (nối tiếp) · OR/ORI (song song)', ts: [['AND', 'Nối tiếp tiếp điểm thường mở'], ['ANI', 'Nối tiếp tiếp điểm thường đóng'], ['OR', 'Song song tiếp điểm thường mở'], ['ORI', 'Song song tiếp điểm thường đóng']] },
@@ -38,11 +38,11 @@ SOTAY.lenh.push(
     sim: true, vao: [{ a: 'X0', n: 'Start' }, { a: 'X1', n: 'Stop' }], xem: ['Y0'],
     ghi: 'Ngoài thực tế nút Stop nên là **thường đóng** (đứt dây thì máy dừng). Khi đó chương trình dùng `AND X1` thay cho `ANI X1`.'
   },
-  loi: ['Quên tiếp điểm tự giữ: thả nút Start là động cơ dừng.', 'Đặt Stop song song thay vì nối tiếp: nhấn Stop không dừng được.'],
+  loi: ['Quên tiếp điểm tự giữ: thả nút Start là động cơ dừng.', 'Đặt Stop song song thay vì nối tiếp: nhấn Stop không dừng được.', 'Nút Stop ngoài thực tế đấu **thường đóng** mà vẫn viết `ANI X1`: máy **không chạy được** (X1 luôn ON). Phải viết `AND X1`.'],
   lq: ['ld-out', 'set-rst', 'anb-orb'], tu: ['tu giu', 'start stop', 'va', 'hoac', 'noi tiep', 'song song', 'chay dung dong co'], ma: ['AND', 'ANI', 'OR', 'ORI']
 },
 {
-  id: 'set-rst', nhom: 'co-ban', muc: 'co-ban', nhan: 'giong', tb: ['ra', 'vao', 'hmi'],
+  id: 'set-rst', nhom: 'co-ban', muc: 'co-ban', nhan: 'giong',
   ten: 'Bật giữ & tắt (SET, RST)',
   tom: '`SET` bật lên và **giữ nguyên** dù điều kiện đã mất. Chỉ `RST` mới tắt được. `RST` còn dùng để xóa timer, counter, thanh ghi về 0.',
   fx: { lenh: 'SET Y0 · RST Y0', cu: 'SET (bit) · RST (bit / T / C / D)', ts: [['SET Y0', 'Bật Y0 và giữ'], ['RST Y0', 'Tắt Y0'], ['RST C0', 'Xóa counter C0 về 0'], ['RST T250', 'Xóa timer cộng dồn']] },
@@ -62,7 +62,7 @@ SOTAY.lenh.push(
   lq: ['ld-out', 'and-or', 'zrst'], tu: ['bat giu', 'nho', 'chot', 'latch', 'reset', 'xoa', 'van xi lanh', 'den bao loi'], ma: ['SET', 'RST']
 },
 {
-  id: 'suon', nhom: 'co-ban', muc: 'co-ban', nhan: 'giong', tb: ['vao'],
+  id: 'suon', nhom: 'co-ban', muc: 'co-ban', nhan: 'giong',
   ten: 'Tiếp điểm sườn lên / xuống (LDP, LDF)',
   tom: 'Tiếp điểm sườn chỉ đóng **đúng một vòng quét** (khoảng 1 ms) lúc tín hiệu vừa bật (sườn lên) hoặc vừa tắt (sườn xuống). Dùng khi muốn nhấn nút **một lần chỉ làm một lần**.',
   hieu: 'PLC quét chương trình hàng trăm lần mỗi giây. Giữ nút 0,5 giây với tiếp điểm thường thì lệnh phía sau chạy hàng trăm lần. Tiếp điểm sườn chỉ cho chạy đúng 1 lần.',
@@ -84,7 +84,7 @@ SOTAY.lenh.push(
   lq: ['pls', 'alt', 'inc-dec', 'chay-1-lan'], tu: ['suon len', 'suon xuong', 'xung', 'mot lan', 'edge', 'rising', 'nhan mot lan'], ma: ['LDP', 'LDF', 'ANDP', 'ANDF', 'ORP', 'ORF']
 },
 {
-  id: 'pls', nhom: 'co-ban', muc: 'hay-dung', nhan: 'giong', tb: ['vao'],
+  id: 'pls', nhom: 'co-ban', muc: 'hay-dung', nhan: 'giong',
   ten: 'Cuộn dây tạo xung (PLS, PLF)',
   tom: '`PLS M0` bật M0 đúng **1 vòng quét** khi điều kiện vừa ON. `PLF` làm tương tự khi điều kiện vừa OFF. Dùng M0 đó ở nhiều chỗ khác.',
   fx: { lenh: 'PLS M0', cu: 'PLS (bit) · PLF (bit)', ts: [['PLS M0', 'M0 ON 1 vòng quét ở sườn lên'], ['PLF M0', 'M0 ON 1 vòng quét ở sườn xuống']] },
@@ -104,7 +104,7 @@ SOTAY.lenh.push(
   lq: ['suon', 'alt'], tu: ['xung', 'mot vong quet', 'pulse'], ma: ['PLS', 'PLF']
 },
 {
-  id: 'alt', nhom: 'co-ban', muc: 'hay-dung', nhan: 'giong', tb: ['vao', 'ra'],
+  id: 'alt', nhom: 'co-ban', muc: 'hay-dung', nhan: 'giong',
   ten: 'Đảo trạng thái — một nút bật/tắt (ALT)',
   tom: 'Mỗi lần kích, `ALT` đảo bit: đang OFF thành ON, đang ON thành OFF. Dùng một nút nhấn để vừa bật vừa tắt.',
   fx: { lenh: 'LDP X0 · ALT Y0', cu: 'ALT (bit) · ALTP (bit)', ts: [['ALT Y0', 'Đảo Y0 mỗi vòng quét khi điều kiện ON'], ['ALTP Y0', 'Bản chạy 1 lần ở sườn lên']], ghi: 'Hay viết `LD X0` + `ALTP Y0`, hoặc `LDP X0` + `ALT Y0`.' },
@@ -121,7 +121,7 @@ SOTAY.lenh.push(
   lq: ['suon', 'set-rst'], tu: ['dao', 'bat tat', 'mot nut', 'toggle', 'flip flop'], ma: ['ALT', 'ALTP']
 },
 {
-  id: 'anb-orb', nhom: 'co-ban', muc: 'nang-cao', nhan: 'giong', tb: [],
+  id: 'anb-orb', nhom: 'co-ban', muc: 'nang-cao', nhan: 'giong',
   ten: 'Nối khối mạch (ANB, ORB)',
   tom: 'Khi vẽ ladder có nhánh phức tạp, phần mềm tự sinh `ANB` (nối tiếp hai khối) và `ORB` (song song hai khối) trong dạng lệnh. Vẽ ladder thì không cần gõ tay.',
   fx: { lenh: 'ANB · ORB', cu: 'ANB · ORB (không có tham số)', ts: [['ANB', 'Nối tiếp khối vừa viết với khối trước'], ['ORB', 'Song song khối vừa viết với khối trước']] },
@@ -136,7 +136,7 @@ SOTAY.lenh.push(
   lq: ['and-or', 'mps'], tu: ['khoi', 'nhanh'], ma: ['ANB', 'ORB']
 },
 {
-  id: 'mps', nhom: 'co-ban', muc: 'hay-dung', nhan: 'chi-fx', tb: ['ra'],
+  id: 'mps', nhom: 'co-ban', muc: 'hay-dung', nhan: 'chi-fx',
   ten: 'Nhánh nhiều ngõ ra (MPS, MRD, MPP)',
   tom: 'Một điều kiện chung rẽ ra nhiều nhánh, mỗi nhánh thêm điều kiện riêng. FX3U dùng `MPS/MRD/MPP` (ngăn xếp). **Xinje không có các lệnh này**: viết mỗi nhánh thành một dòng riêng.',
   fx: { lenh: 'MPS · MRD · MPP', cu: 'MPS (cất) · MRD (đọc lại) · MPP (lấy ra lần cuối)', ts: [['MPS', 'Cất kết quả điều kiện chung'], ['MRD', 'Đọc lại cho nhánh giữa'], ['MPP', 'Đọc lại cho nhánh cuối và xóa']], ghi: 'Vẽ ladder có nhánh thì GX Works2 tự sinh các lệnh này.' },
@@ -157,7 +157,7 @@ SOTAY.lenh.push(
   lq: ['anb-orb', 'mc'], tu: ['ngan xep', 'stack', 're nhanh', 'nhieu ngo ra'], ma: ['MPS', 'MRD', 'MPP']
 },
 {
-  id: 'mc', nhom: 'co-ban', muc: 'nang-cao', nhan: 'khac', tb: ['ra'],
+  id: 'mc', nhom: 'co-ban', muc: 'nang-cao', nhan: 'khac',
   ten: 'Khối điều khiển chung (MC/MCR ↔ MCS/MCR)',
   tom: 'Một điều kiện "bao" cả một khối mạch: điều kiện OFF thì cả khối như bị cắt nguồn. Ví dụ: chỉ khi ở chế độ Auto thì cả khối Auto mới chạy.',
   fx: { lenh: 'MC N0 M100 · MCR N0', cu: 'MC (mức lồng N0–N7) (bit) · MCR (mức lồng)', ts: [['N0', 'Mức lồng nhau'], ['M100', 'Bit đánh dấu khối']] },
@@ -176,7 +176,7 @@ SOTAY.lenh.push(
   lq: ['group', 'cj', 'mps'], tu: ['khoi dieu khien chung', 'master control', 'che do auto'], ma: ['MC', 'MCR', 'MCS']
 },
 {
-  id: 'inv', nhom: 'co-ban', muc: 'nang-cao', nhan: 'giong', tb: [],
+  id: 'inv', nhom: 'co-ban', muc: 'nang-cao', nhan: 'giong',
   ten: 'Đảo kết quả & sườn của cả nhánh (INV, MEP, MEF)',
   tom: '`INV` đảo kết quả của các tiếp điểm phía trước (đang ON thành OFF). `MEP`/`MEF` lấy sườn lên/xuống của **kết quả cả nhánh**, không phải của một tiếp điểm.',
   fx: { lenh: 'INV · MEP · MEF', cu: 'Không có tham số', ts: [['INV', 'Đảo kết quả'], ['MEP', 'Sườn lên của kết quả'], ['MEF', 'Sườn xuống của kết quả']] },
@@ -191,7 +191,7 @@ SOTAY.lenh.push(
   lq: ['suon', 'pls'], tu: ['dao', 'invert'], ma: ['INV', 'MEP', 'MEF']
 },
 {
-  id: 'ldd', nhom: 'co-ban', muc: 'nang-cao', nhan: 'bay', tb: ['vao'],
+  id: 'ldd', nhom: 'co-ban', muc: 'nang-cao', nhan: 'bay',
   ten: 'Đọc/ghi ngõ vào-ra trực tiếp (Xinje LDD, OUTD)',
   tom: 'Xinje có `LDD`, `ANDD`, `ORD`, `OUTD`: đọc/ghi **ngay** chân X/Y, không chờ hết vòng quét. **Trùng tên** với lệnh so sánh 32 bit của FX3U (`LDD=`, `ANDD=`), rất dễ nhầm.',
   fx: { lenh: 'REF X0 K8', cu: 'REF (đầu nhóm) (số điểm)', ts: [['REF', 'Làm tươi ngõ vào/ra ngay giữa chương trình']], ghi: 'Trên FX3U, `LDD=` `ANDD=` là **so sánh 32 bit**, không phải đọc trực tiếp.' },

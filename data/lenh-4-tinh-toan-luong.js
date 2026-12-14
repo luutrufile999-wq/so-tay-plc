@@ -1,7 +1,7 @@
 /* Nhóm: tính toán, cấu trúc chương trình */
 SOTAY.lenh.push(
 {
-  id: 'add-sub', nhom: 'tinh', muc: 'co-ban', nhan: 'giong', tb: [],
+  id: 'add-sub', nhom: 'tinh', muc: 'co-ban', nhan: 'giong',
   ten: 'Cộng, trừ (ADD, SUB)',
   tom: '`ADD S1 S2 D`: D = S1 + S2. `SUB S1 S2 D`: D = S1 − S2. Bản 32 bit là `DADD`, `DSUB`.',
   fx: { lenh: 'ADD D0 K10 D2', cu: 'ADD/SUB (S1) (S2) (D) · DADD/DSUB 32 bit', ts: [['S1, S2', 'Hai số (hằng hoặc thanh ghi)'], ['D', 'Nơi ghi kết quả']] },
@@ -18,7 +18,7 @@ SOTAY.lenh.push(
   lq: ['inc-dec', 'mul-div', 'chay-1-lan'], tu: ['cong', 'tru', 'tinh toan', 'add', 'sub'], ma: ['ADD', 'SUB', 'DADD', 'DSUB']
 },
 {
-  id: 'mul-div', nhom: 'tinh', muc: 'hay-dung', nhan: 'giong', tb: ['servo', 'encoder'],
+  id: 'mul-div', nhom: 'tinh', muc: 'hay-dung', nhan: 'giong',
   ten: 'Nhân, chia (MUL, DIV)',
   tom: '`MUL` nhân, `DIV` chia lấy phần nguyên. Kết quả **chiếm nhiều ô**: nhân 16 bit ra 32 bit (2 ô); chia thì ô sau chứa **số dư**.',
   fx: { lenh: 'MUL D0 K10 D10', cu: 'MUL/DIV (S1) (S2) (D) · DMUL/DDIV', ts: [['MUL', 'D, D+1 = kết quả 32 bit'], ['DIV', 'D = thương, D+1 = số dư'], ['DDIV', 'D, D+1 = thương; D+2, D+3 = số dư']] },
@@ -35,7 +35,7 @@ SOTAY.lenh.push(
   lq: ['add-sub', 'float'], tu: ['nhan', 'chia', 'so du', 'quy doi', 'ty le'], ma: ['MUL', 'DIV', 'DMUL', 'DDIV']
 },
 {
-  id: 'inc-dec', nhom: 'tinh', muc: 'co-ban', nhan: 'giong', tb: ['vao'],
+  id: 'inc-dec', nhom: 'tinh', muc: 'co-ban', nhan: 'giong',
   ten: 'Tăng, giảm 1 (INC, DEC)',
   tom: '`INC D0` cộng 1 vào D0. `DEC D0` trừ 1. **Luôn kích bằng sườn** (`LDP`), nếu không sẽ cộng mỗi vòng quét.',
   fx: { lenh: 'INCP D0', cu: 'INC / DEC (D) · INCP / DECP (một lần)', ts: [['INC D0', 'D0 = D0 + 1 mỗi vòng quét khi ON'], ['INCP D0', 'Một lần ở sườn lên']] },
@@ -53,7 +53,7 @@ SOTAY.lenh.push(
   lq: ['add-sub', 'suon'], tu: ['tang', 'giam', 'cong 1', 'tru 1'], ma: ['INC', 'DEC', 'INCP', 'DECP']
 },
 {
-  id: 'float', nhom: 'tinh', muc: 'nang-cao', nhan: 'khac', tb: ['vao'],
+  id: 'float', nhom: 'tinh', muc: 'nang-cao', nhan: 'khac',
   ten: 'Số thực — số có phần lẻ (FLT, INT, phép tính E)',
   tom: 'Số nguyên không có phần lẻ (10 ÷ 3 = 3). Muốn tính chính xác (3,333…) thì đổi sang **số thực** bằng `FLT`, tính bằng lệnh có chữ **E**, rồi đổi lại số nguyên bằng `INT`.',
   fx: { lenh: 'DEDIV D10 E3 D20', cu: 'FLT · INT · DEADD / DESUB / DEMUL / DEDIV', ts: [['FLT D0 D10', 'Số nguyên D0 → số thực D10-D11'], ['DEDIV D10 E3 D20', 'Chia số thực (luôn 32 bit, viết kèm D)'], ['INT D20 D30', 'Số thực → số nguyên']], ghi: 'Hằng số thực viết dạng `E3`, `E1.5`.' },
@@ -68,7 +68,7 @@ SOTAY.lenh.push(
   lq: ['mul-div', 'analog'], tu: ['so thuc', 'float', 'thap phan', 'phan le'], ma: ['FLT', 'INT', 'EDIV', 'DEDIV', 'EADD', 'DEADD', 'EMUL', 'DEMUL']
 },
 {
-  id: 'wand', nhom: 'tinh', muc: 'nang-cao', nhan: 'giong', tb: ['bientan'],
+  id: 'wand', nhom: 'tinh', muc: 'nang-cao', nhan: 'giong',
   ten: 'Phép logic theo bit (WAND, WOR, WXOR)',
   tom: 'Làm phép AND/OR/XOR trên từng bit của hai số. Hay dùng để **lọc** vài bit trong một từ trạng thái (giữ lại bit cần, xóa bit khác).',
   fx: { lenh: 'WAND D0 H00FF D10', cu: 'WAND / WOR / WXOR (S1) (S2) (D)', ts: [['H00FF', 'Mặt nạ: giữ 8 bit thấp']] },
@@ -83,7 +83,7 @@ SOTAY.lenh.push(
   lq: ['bit-trong-word'], tu: ['logic', 'mat na', 'mask', 'and bit'], ma: ['WAND', 'WOR', 'WXOR']
 },
 {
-  id: 'group', nhom: 'luong', muc: 'co-ban', nhan: 'khac', tb: [],
+  id: 'group', nhom: 'luong', muc: 'co-ban', nhan: 'khac',
   ten: 'Chia chương trình thành vùng (Program file ↔ GROUP)',
   tom: 'Chương trình dài cần chia ra từng phần cho dễ tìm. GX Works2 dùng **nhiều program file**. XDPPro dùng **một chương trình**, chia vùng bằng cặp `GROUP … GROUPE`.',
   fx: { lenh: 'Program Setting', cu: 'Nhiều program (POU), xếp thứ tự trong Program Setting', ts: [['MAIN, AUTO…', 'Mỗi program một trang ladder'], ['Program Setting', 'Chọn program nào chạy, theo thứ tự nào']] },
@@ -99,7 +99,7 @@ SOTAY.lenh.push(
   lq: ['call', 'mc'], tu: ['chia vung', 'trang', 'program file', 'pou', 'nhom', 'sap xep'], ma: ['GROUP', 'GROUPE']
 },
 {
-  id: 'call', nhom: 'luong', muc: 'hay-dung', nhan: 'giong', tb: [],
+  id: 'call', nhom: 'luong', muc: 'hay-dung', nhan: 'giong',
   ten: 'Chương trình con (CALL, SRET, FEND)',
   tom: 'Tách một đoạn ra thành chương trình con có nhãn `P10`. Chương trình chính gọi `CALL P10` khi cần. Chương trình con đặt **sau `FEND`**, kết thúc bằng `SRET`.',
   fx: { lenh: 'CALL P10', cu: 'CALL Pn … FEND … Pn … SRET', ts: [['CALL P10', 'Gọi chương trình con P10'], ['FEND', 'Hết chương trình chính'], ['SRET', 'Quay về chỗ gọi']] },
@@ -115,7 +115,7 @@ SOTAY.lenh.push(
   lq: ['group', 'cj', 'for'], tu: ['chuong trinh con', 'subroutine', 'goi'], ma: ['CALL', 'SRET', 'FEND']
 },
 {
-  id: 'cj', nhom: 'luong', muc: 'nang-cao', nhan: 'giong', tb: [],
+  id: 'cj', nhom: 'luong', muc: 'nang-cao', nhan: 'giong',
   ten: 'Nhảy qua một đoạn (CJ)',
   tom: '`CJ P0` nhảy tới nhãn `P0`, bỏ qua các dòng ở giữa.',
   fx: { lenh: 'CJ P0', cu: 'CJ Pn … Pn', ts: [['P0', 'Nhãn đích']] },
@@ -131,7 +131,7 @@ SOTAY.lenh.push(
   lq: ['call', 'mc'], tu: ['nhay', 'jump', 'bo qua'], ma: ['CJ']
 },
 {
-  id: 'for', nhom: 'luong', muc: 'nang-cao', nhan: 'giong', tb: [],
+  id: 'for', nhom: 'luong', muc: 'nang-cao', nhan: 'giong',
   ten: 'Vòng lặp (FOR, NEXT)',
   tom: 'Lặp đoạn giữa `FOR` và `NEXT` nhiều lần **trong cùng một vòng quét**. Hay dùng với chỉ số gián tiếp để xử lý bảng dữ liệu.',
   fx: { lenh: 'FOR K5 · NEXT', cu: 'FOR (số lần) … NEXT', ts: [['K5', 'Lặp 5 lần']], ghi: 'Chỉ số gián tiếp FX3U: `D0Z0` (thanh ghi Z, V).' },
@@ -147,7 +147,7 @@ SOTAY.lenh.push(
   lq: ['cj', 'bmov'], tu: ['lap', 'loop', 'vong lap', 'chi so', 'gian tiep', 'index'], ma: ['FOR', 'NEXT', 'Z0']
 },
 {
-  id: 'stl', nhom: 'luong', muc: 'nang-cao', nhan: 'khac', tb: ['ra', 'servo'],
+  id: 'stl', nhom: 'luong', muc: 'nang-cao', nhan: 'khac',
   ten: 'Lập trình theo bước STL',
   tom: 'Mỗi bước là một "trạng thái" S. Chỉ bước đang ON mới chạy. Xong bước thì `SET` bước kế tiếp, bước cũ tự tắt.',
   fx: { lenh: 'STL S20 … RET', cu: 'STL Sn … (SET bước sau) … RET (một lần, cuối cùng)', ts: [['S0–S9', 'Bước khởi đầu'], ['S20…', 'Bước thường'], ['RET', 'Kết thúc **cả khối** STL']] },
@@ -163,7 +163,7 @@ SOTAY.lenh.push(
   lq: ['buoc-d', 'zrst'], tu: ['buoc', 'trang thai', 'sfc', 'step', 'tuan tu', 'xi lanh'], ma: ['STL', 'RET', 'STLE']
 },
 {
-  id: 'buoc-d', nhom: 'luong', muc: 'hay-dung', nhan: 'giong', tb: ['ra', 'servo'],
+  id: 'buoc-d', nhom: 'luong', muc: 'hay-dung', nhan: 'giong',
   ten: 'Chu trình theo số bước (D làm số bước)',
   tom: 'Dùng một thanh ghi (ví dụ D2000) làm **số bước**. Mỗi dòng chỉ chạy khi số bước bằng đúng bước của nó. Xong việc thì `MOV` số bước kế tiếp. Cách này **viết giống hệt nhau ở hai hãng**.',
   fx: { lenh: 'LD= D2000 K1', cu: 'LD= (thanh ghi bước) K(số bước) … MOV K(bước sau) (thanh ghi bước)', ts: [['D2000', 'Thanh ghi số bước'], ['LD= D2000 K1', 'Đang ở bước 1'], ['MOV K2 D2000', 'Chuyển sang bước 2']] },

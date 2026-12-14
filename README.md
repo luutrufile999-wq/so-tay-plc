@@ -15,7 +15,7 @@
   - "Nói đơn giản" và "Khác nhau ở đâu";
   - ladder ví dụ, dạng lệnh (IL) có nút chép, lỗi hay gặp.
 - **Mô phỏng:** 26 lệnh cơ bản có ladder bấm thử được (tiếp điểm, SET/RST, sườn, timer, counter, so sánh, MOV/ADD…).
-- **Theo thiết bị:** servo/step, biến tần, encoder, cảm biến, relay/xi lanh, HMI.
+- **Theo thiết bị:** cảm biến, relay/xi lanh, servo/step, biến tần, encoder, HMI, analog & nhiệt độ. Mỗi trang là một tờ nhớ nhanh: bảng nhớ nhanh, 4 bước cho chạy, mạch thử, lệnh chính, đấu dây & bẫy, dò lỗi. Có bộ tính mm ⇄ xung, địa chỉ Modbus 4xxxx ⇄ Hex, quy đổi analog, và nút "Quên nhanh" cho các lỗi hay gặp.
 - **Đối chiếu:** đổi địa chỉ, cờ hệ thống, bẫy khi chuyển hãng, thao tác phần mềm.
 - **Chung:** tìm kiếm gõ có dấu hoặc không dấu đều được, chọn hãng FX3U / Xinje / Cả hai, đánh dấu ★ lệnh hay xem.
 - **Học:** khung 14 bài đã có, nội dung soạn ở đợt 2.
@@ -67,12 +67,13 @@ Rồi mở `http://localhost:8765`.
 - Dữ liệu lệnh nằm trong thư mục `data/`:
   - `lenh-1…5`: các lệnh, chia theo nhóm.
   - `doi-chieu.js`: các bảng đối chiếu.
-  - `chung.js`: nhóm lệnh, thiết bị, danh sách bài học.
+  - `chung.js`: nhóm lệnh, danh sách bài học.
+  - `thiet-bi.js`: 7 trang thiết bị và nút "Quên nhanh". Lệnh nào thuộc thiết bị nào khai ở `chinh` / `them` của từng thiết bị.
 - Sau mỗi lần sửa, mở `sw.js` và tăng số phiên bản (`sotay-v1` → `sotay-v2`). Như vậy điện thoại đã cài sẽ tải bản mới.
 
 ## Nguồn và độ tin cậy
 
 - **Cú pháp Xinje:** đối chiếu với *XD/XL Series PLC Instruction Manual* và *Positioning Manual* của Xinje.
-- **Cú pháp FX3U:** theo quy ước lệnh của Mitsubishi FX3U (GX Works2). Phần chi tiết tham số **chưa đối chiếu lại với manual Mitsubishi**, vì lúc soạn không tải được tài liệu gốc.
+- **Cú pháp FX3U:** đối chiếu với manual Mitsubishi FX3U (Hardware, Programming, Positioning, Data Communication, Analog Control). Riêng ý nghĩa toán hạng ADPRW cho từng mã hàm Modbus chưa đối chiếu (cần manual FX3 MODBUS riêng).
 - Địa chỉ Modbus của biến tần, ô bộ nhớ của module analog chỉ là ví dụ: tra manual thiết bị thật.
 - Mọi chương trình hãy chạy thử trên máy thật trước khi dùng cho sản xuất.

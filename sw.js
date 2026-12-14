@@ -1,10 +1,10 @@
 /* Lưu toàn bộ app để dùng khi không có mạng.
  * Mỗi lần sửa nội dung, tăng số PHIEN_BAN để điện thoại tải bản mới. */
-const PHIEN_BAN = 'sotay-v4';
+const PHIEN_BAN = 'sotay-v5';
 const FILES = [
   './', 'index.html', 'manifest.webmanifest', 'css/app.css', 'js/ladder.js', 'js/app.js',
   'data/chung.js', 'data/lenh-1-co-ban.js', 'data/lenh-2-timer-dem.js', 'data/lenh-3-so-sanh-du-lieu.js',
-  'data/lenh-4-tinh-toan-luong.js', 'data/lenh-5-thiet-bi.js', 'data/doi-chieu.js',
+  'data/lenh-4-tinh-toan-luong.js', 'data/lenh-5-thiet-bi.js', 'data/doi-chieu.js', 'data/thiet-bi.js',
   'icons/icon.svg', 'icons/icon-180.png', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/icon-maskable-512.png'
 ];
 self.addEventListener('install', e => {

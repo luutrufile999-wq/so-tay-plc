@@ -1,7 +1,7 @@
 /* Nhóm: timer, counter */
 SOTAY.lenh.push(
 {
-  id: 'tmr', nhom: 'timer', muc: 'co-ban', nhan: 'khac', tb: ['ra', 'vao', 'servo'],
+  id: 'tmr', nhom: 'timer', muc: 'co-ban', nhan: 'khac',
   ten: 'Timer thường — trễ thời gian',
   tom: 'Đếm thời gian khi điều kiện còn ON. Đủ thời gian thì tiếp điểm của timer đóng lại. Điều kiện OFF thì timer **về 0**.',
   hieu: '**Thời gian = số lần × đơn vị.** Ví dụ đếm 50 lần, mỗi lần 100 ms, là 5 giây. Số lần có thể lấy từ thanh ghi D để HMI chỉnh được.',
@@ -30,7 +30,7 @@ SOTAY.lenh.push(
   lq: ['tmr-a', 'td', 'nhay', 'cnt'], tu: ['tre', 'hen gio', 'dinh thoi', 'cho', 'giay', 'delay', 'timer', 'tre 5 giay'], ma: ['OUT T', 'TMR']
 },
 {
-  id: 'tmr-a', nhom: 'timer', muc: 'hay-dung', nhan: 'khac', tb: ['ra'],
+  id: 'tmr-a', nhom: 'timer', muc: 'hay-dung', nhan: 'khac',
   ten: 'Timer cộng dồn — giữ giá trị',
   tom: 'Giống timer thường, nhưng khi điều kiện OFF thì **giữ nguyên** thời gian đã đếm, lần sau đếm tiếp. Muốn về 0 phải `RST`. Dùng để tính **giờ chạy máy**.',
   fx: { lenh: 'OUT T250 K600', cu: 'OUT T246–T255 K(số lần)', ts: [['T246–T249', '1 ms, cộng dồn'], ['T250–T255', '100 ms, cộng dồn → K600 = 60 s'], ['RST T250', 'Xóa về 0']] },
@@ -51,7 +51,7 @@ SOTAY.lenh.push(
   lq: ['tmr', 'giu-mat-dien'], tu: ['cong don', 'gio chay', 'tich luy', 'retentive'], ma: ['TMR_A', 'T250']
 },
 {
-  id: 'td', nhom: 'timer', muc: 'hay-dung', nhan: 'bay', tb: ['hmi'],
+  id: 'td', nhom: 'timer', muc: 'hay-dung', nhan: 'bay',
   ten: 'Đọc giá trị đang đếm của timer/counter',
   tom: 'Muốn hiện thời gian đang đếm hoặc số đang đếm lên HMI, hay đem so sánh. FX3U dùng thẳng `T0`, `C0`. Xinje phải dùng **`TD0`**, **`CD0`**.',
   fx: { lenh: 'MOV T0 D10', cu: 'Dùng Tn / Cn trong lệnh số', ts: [['T0', 'Trong lệnh số (MOV, CMP…) là giá trị đang đếm'], ['C0', 'Tương tự cho counter']] },
@@ -70,7 +70,7 @@ SOTAY.lenh.push(
   lq: ['tmr', 'cnt', 'ss16'], tu: ['gia tri hien tai', 'dang dem', 'hien thi', 'td', 'cd'], ma: ['TD', 'CD']
 },
 {
-  id: 'cnt', nhom: 'timer', muc: 'co-ban', nhan: 'khac', tb: ['vao', 'ra', 'encoder'],
+  id: 'cnt', nhom: 'timer', muc: 'co-ban', nhan: 'khac',
   ten: 'Counter đếm lên — đếm sản phẩm',
   tom: 'Mỗi lần điều kiện **vừa bật** (sườn lên) thì cộng 1. Đủ số đặt thì tiếp điểm counter đóng. Phải `RST` mới về 0.',
   fx: { lenh: 'OUT C0 K10', cu: 'OUT Cn K(số đặt)', ts: [['C0–C99', '16 bit, mất khi mất điện'], ['C100–C199', '16 bit, giữ khi mất điện'], ['RST C0', 'Xóa về 0']] },
@@ -91,7 +91,7 @@ SOTAY.lenh.push(
   lq: ['cnt-32', 'td', 'hsc', 'tmr'], tu: ['dem', 'dem san pham', 'so luong', 'counter'], ma: ['OUT C', 'CNT']
 },
 {
-  id: 'cnt-32', nhom: 'timer', muc: 'nang-cao', nhan: 'khac', tb: ['encoder'],
+  id: 'cnt-32', nhom: 'timer', muc: 'nang-cao', nhan: 'khac',
   ten: 'Counter 32 bit, đếm lên/xuống',
   tom: 'Đếm số lớn hơn 32 767, hoặc cần đếm xuống (trừ dần).',
   fx: { lenh: 'OUT C200 K100000', cu: 'OUT C200–C234 K(số đặt)', ts: [['C200–C234', 'Counter 32 bit lên/xuống'], ['M8200–M8234', 'Chiều đếm của C200–C234: **OFF = lên, ON = xuống**']] },
@@ -106,7 +106,7 @@ SOTAY.lenh.push(
   lq: ['cnt', 'hsc'], tu: ['dem 32 bit', 'dem xuong', 'so lon'], ma: ['DCNT', 'CNT_D', 'C200']
 },
 {
-  id: 'nhay', nhom: 'timer', muc: 'co-ban', nhan: 'khac', tb: ['ra'],
+  id: 'nhay', nhom: 'timer', muc: 'co-ban', nhan: 'khac',
   ten: 'Đèn nháy & cờ xung nhịp (M8013 ↔ SM13)',
   tom: 'PLC có sẵn các cờ tự bật/tắt đều đặn: nhịp 100 ms, 1 giây, 1 phút. Nối tiếp với đèn hay còi là có nháy, không cần viết timer.',
   fx: { lenh: 'LD X0 · AND M8013 · OUT Y0', cu: 'M8011 / M8012 / M8013 / M8014', ts: [['M8011', 'Nhịp 10 ms'], ['M8012', 'Nhịp 100 ms'], ['M8013', 'Nhịp 1 s (0,5 s ON / 0,5 s OFF)'], ['M8014', 'Nhịp 1 phút']] },
@@ -123,7 +123,7 @@ SOTAY.lenh.push(
   lq: ['tmr', 'co-he-thong'], tu: ['nhay', 'chop', 'nhap nhay', 'xung nhip', 'blink', 'clock'], ma: ['M8013', 'SM13', 'M8012', 'SM12']
 },
 {
-  id: 'co-he-thong', nhom: 'timer', muc: 'co-ban', nhan: 'khac', tb: [],
+  id: 'co-he-thong', nhom: 'timer', muc: 'co-ban', nhan: 'khac',
   ten: 'Cờ luôn ON & vòng quét đầu (M8000 ↔ SM0, M8002 ↔ SM2)',
   tom: '`SM0`/`M8000` luôn ON khi PLC chạy: dùng làm điều kiện "lúc nào cũng làm". `SM2`/`M8002` chỉ ON **vòng quét đầu tiên**: dùng để gán giá trị ban đầu.',
   fx: { lenh: 'LD M8000 · LD M8002', cu: 'M8000 / M8001 / M8002 / M8003', ts: [['M8000', 'Luôn ON khi RUN'], ['M8001', 'Luôn OFF'], ['M8002', 'ON vòng quét đầu'], ['M8003', 'OFF vòng quét đầu']] },

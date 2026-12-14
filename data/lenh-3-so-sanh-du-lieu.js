@@ -1,7 +1,7 @@
 /* Nhóm: so sánh, dữ liệu & bộ nhớ */
 SOTAY.lenh.push(
 {
-  id: 'ss16', nhom: 'so-sanh', muc: 'co-ban', nhan: 'giong', tb: ['vao', 'hmi'],
+  id: 'ss16', nhom: 'so-sanh', muc: 'co-ban', nhan: 'giong',
   ten: 'Tiếp điểm so sánh (LD=, LD>, AND<…)',
   tom: 'So sánh hai số, đúng thì tiếp điểm đóng. Dùng như một tiếp điểm bình thường, ghép AND/OR được.',
   fx: { lenh: 'LD>= D0 K50', cu: 'LD□ / AND□ / OR□ (S1) (S2), □ là = <> > < >= <=', ts: [['LD= D0 K5', 'Đóng khi D0 = 5'], ['AND> D0 D1', 'Nối tiếp, đóng khi D0 > D1'], ['OR<> D0 K0', 'Song song, đóng khi D0 ≠ 0']] },
@@ -21,7 +21,7 @@ SOTAY.lenh.push(
   lq: ['ss32', 'cmp', 'zcp'], tu: ['so sanh', 'lon hon', 'nho hon', 'bang', 'compare', 'nguong'], ma: ['LD=', 'LD>', 'LD<', 'LD>=', 'AND=', 'OR=']
 },
 {
-  id: 'ss32', nhom: 'so-sanh', muc: 'hay-dung', nhan: 'bay', tb: ['servo', 'encoder'],
+  id: 'ss32', nhom: 'so-sanh', muc: 'hay-dung', nhan: 'bay',
   ten: 'So sánh 32 bit (LDD= ↔ DLD=)',
   tom: 'So sánh số lớn (vị trí xung, số đếm encoder…). FX3U chèn chữ D **sau** LD/AND/OR. Xinje đặt chữ D **trước**.',
   fx: { lenh: 'LDD>= D0 K100000', cu: 'LDD□ / ANDD□ / ORD□ (S1) (S2)', ts: [['LDD= D8340 K400', 'Vị trí trục Y0 = 400'], ['ANDD> D0 D10', 'So sánh D0-D1 với D10-D11']] },
@@ -38,7 +38,7 @@ SOTAY.lenh.push(
   lq: ['ss16', 'ldd', 'co-xung', 'hsc'], tu: ['so sanh 32 bit', 'so lon', 'vi tri', 'bay'], ma: ['LDD=', 'ANDD=', 'ORD=', 'DLD=', 'DAND=', 'DOR=']
 },
 {
-  id: 'cmp', nhom: 'so-sanh', muc: 'hay-dung', nhan: 'giong', tb: [],
+  id: 'cmp', nhom: 'so-sanh', muc: 'hay-dung', nhan: 'giong',
   ten: 'So sánh ra 3 bit (CMP)',
   tom: 'So sánh hai số rồi bật **một trong ba bit** liền nhau: lớn hơn, bằng, nhỏ hơn.',
   fx: { lenh: 'CMP D0 K50 M0', cu: 'CMP (S1) (S2) (bit đầu)', ts: [['M0', 'ON khi S1 > S2'], ['M1', 'ON khi S1 = S2'], ['M2', 'ON khi S1 < S2']] },
@@ -54,7 +54,7 @@ SOTAY.lenh.push(
   lq: ['ss16', 'zcp'], tu: ['so sanh 3 bit', 'compare'], ma: ['CMP']
 },
 {
-  id: 'zcp', nhom: 'so-sanh', muc: 'hay-dung', nhan: 'giong', tb: ['vao'],
+  id: 'zcp', nhom: 'so-sanh', muc: 'hay-dung', nhan: 'giong',
   ten: 'So sánh trong khoảng (ZCP)',
   tom: 'Kiểm tra một số nằm **dưới**, **trong** hay **trên** một khoảng. Bật một trong ba bit.',
   fx: { lenh: 'ZCP K40 K60 D0 M10', cu: 'ZCP (dưới) (trên) (số cần xét) (bit đầu)', ts: [['M10', 'ON khi số < dưới'], ['M11', 'ON khi dưới ≤ số ≤ trên'], ['M12', 'ON khi số > trên']] },
@@ -69,7 +69,7 @@ SOTAY.lenh.push(
   lq: ['cmp', 'ss16'], tu: ['khoang', 'vung', 'gioi han', 'zone'], ma: ['ZCP', 'DZCP']
 },
 {
-  id: 'mov', nhom: 'du-lieu', muc: 'co-ban', nhan: 'giong', tb: ['hmi', 'encoder'],
+  id: 'mov', nhom: 'du-lieu', muc: 'co-ban', nhan: 'giong',
   ten: 'Chép số (MOV, DMOV)',
   tom: '`MOV` chép một số (16 bit) vào thanh ghi. `DMOV` chép số 32 bit (chiếm **2 ô** liền nhau).',
   fx: { lenh: 'MOV K100 D10', cu: 'MOV (nguồn) (đích) · DMOV (32 bit)', ts: [['K100', 'Nguồn: hằng số hoặc thanh ghi'], ['D10', 'Đích'], ['DMOV K100000 D20', 'Ghi vào D20 và D21']] },
@@ -89,7 +89,7 @@ SOTAY.lenh.push(
   lq: ['chay-1-lan', 'bmov', 'fmov', 'ghep-bit'], tu: ['chep', 'gan', 'copy', 'move', 'gan gia tri'], ma: ['MOV', 'DMOV', 'MOVP']
 },
 {
-  id: 'chay-1-lan', nhom: 'du-lieu', muc: 'hay-dung', nhan: 'khac', tb: [],
+  id: 'chay-1-lan', nhom: 'du-lieu', muc: 'hay-dung', nhan: 'khac',
   ten: 'Cho lệnh chạy một lần (MOVP ↔ LDP + MOV)',
   tom: 'Lệnh số (MOV, ADD, INC…) chạy **mỗi vòng quét** khi điều kiện ON. Muốn chạy đúng 1 lần: FX3U thêm chữ **P** vào cuối lệnh, Xinje đặt **tiếp điểm sườn LDP** phía trước.',
   fx: { lenh: 'LD X0 · INCP D0', cu: '(lệnh)P: MOVP, INCP, ADDP, BMOVP…', ts: [['INCP D0', 'Cộng 1 đúng một lần khi X0 vừa ON']] },
@@ -105,7 +105,7 @@ SOTAY.lenh.push(
   lq: ['suon', 'inc-dec', 'add-sub'], tu: ['mot lan', 'p', 'pulse', 'xung'], ma: ['MOVP', 'INCP', 'ADDP']
 },
 {
-  id: 'bmov', nhom: 'du-lieu', muc: 'hay-dung', nhan: 'giong', tb: ['hmi'],
+  id: 'bmov', nhom: 'du-lieu', muc: 'hay-dung', nhan: 'giong',
   ten: 'Chép cả khối (BMOV)',
   tom: 'Chép **nhiều ô liền nhau** một lần. Hay dùng để nạp một bộ công thức.',
   fx: { lenh: 'BMOV D100 D0 K5', cu: 'BMOV (nguồn đầu) (đích đầu) (số ô)', ts: [['D100', 'Ô nguồn đầu tiên'], ['D0', 'Ô đích đầu tiên'], ['K5', 'Chép 5 ô: D100–D104 → D0–D4']] },
@@ -120,7 +120,7 @@ SOTAY.lenh.push(
   lq: ['mov', 'fmov'], tu: ['chep khoi', 'cong thuc', 'block'], ma: ['BMOV']
 },
 {
-  id: 'fmov', nhom: 'du-lieu', muc: 'hay-dung', nhan: 'giong', tb: [],
+  id: 'fmov', nhom: 'du-lieu', muc: 'hay-dung', nhan: 'giong',
   ten: 'Điền cùng một số vào nhiều ô (FMOV)',
   tom: 'Ghi **cùng một giá trị** vào nhiều ô liền nhau. Ví dụ xóa 10 ô về 0.',
   fx: { lenh: 'FMOV K0 D0 K10', cu: 'FMOV (giá trị) (đích đầu) (số ô)', ts: [['K0', 'Giá trị cần điền'], ['D0', 'Ô đầu'], ['K10', 'Điền D0–D9']] },
@@ -135,7 +135,7 @@ SOTAY.lenh.push(
   lq: ['bmov', 'zrst'], tu: ['dien', 'fill', 'xoa nhieu o'], ma: ['FMOV', 'DFMOV']
 },
 {
-  id: 'zrst', nhom: 'du-lieu', muc: 'hay-dung', nhan: 'giong', tb: [],
+  id: 'zrst', nhom: 'du-lieu', muc: 'hay-dung', nhan: 'giong',
   ten: 'Xóa cả vùng (ZRST)',
   tom: 'Xóa một **dải** bit về OFF hoặc dải thanh ghi về 0. Hay dùng khi reset máy, xóa lỗi, reset các bước.',
   fx: { lenh: 'ZRST M0 M50', cu: 'ZRST (đầu) (cuối)', ts: [['ZRST M0 M50', 'Tắt M0–M50'], ['ZRST D0 D99', 'Xóa D0–D99 về 0'], ['ZRST S0 S20', 'Tắt các bước STL']] },
@@ -150,7 +150,7 @@ SOTAY.lenh.push(
   lq: ['set-rst', 'fmov'], tu: ['xoa', 'reset vung', 'zone reset'], ma: ['ZRST']
 },
 {
-  id: 'ghep-bit', nhom: 'du-lieu', muc: 'nang-cao', nhan: 'khac', tb: ['hmi'],
+  id: 'ghep-bit', nhom: 'du-lieu', muc: 'nang-cao', nhan: 'khac',
   ten: 'Ghép 16 bit thành một số (K4M0 ↔ DM0)',
   tom: 'Xem 16 bit liền nhau (ví dụ M0–M15, X0–X17) như **một số 16 bit**. Dùng để đọc cả cụm ngõ vào hoặc bật cả cụm ngõ ra một lần.',
   fx: { lenh: 'MOV K4X0 D0', cu: 'Kn + bit đầu (n nhóm 4 bit)', ts: [['K4X0', '16 bit X0–X17'], ['K2Y0', '8 bit Y0–Y7'], ['K4M0', '16 bit M0–M15']] },
@@ -165,7 +165,7 @@ SOTAY.lenh.push(
   lq: ['mov', 'bit-trong-word'], tu: ['ghep bit', 'k4m0', 'dm0', 'nhom bit', 'word tu bit'], ma: ['K4M0', 'K4X0', 'K2Y0', 'DM0', 'DX0', 'DY0']
 },
 {
-  id: 'bit-trong-word', nhom: 'du-lieu', muc: 'nang-cao', nhan: 'giong', tb: ['bientan', 'hmi'],
+  id: 'bit-trong-word', nhom: 'du-lieu', muc: 'nang-cao', nhan: 'giong',
   ten: 'Lấy một bit trong thanh ghi (D0.5)',
   tom: '`D0.5` là bit số 5 của D0 (bit đếm từ 0 tới 15). Dùng như một tiếp điểm. Tiện khi đọc **từ trạng thái** của biến tần.',
   fx: { lenh: 'LD D0.5', cu: 'Dn.b (b = 0–F)', ts: [['D0.5', 'Bit 5 của D0'], ['D0.A', 'Bit 10 (ghi dạng hexa)']] },
@@ -180,7 +180,7 @@ SOTAY.lenh.push(
   lq: ['ghep-bit', 'modbus-doc', 'wand'], tu: ['bit', 'tu trang thai', 'status word'], ma: ['D0.5']
 },
 {
-  id: 'giu-mat-dien', nhom: 'du-lieu', muc: 'co-ban', nhan: 'bay', tb: ['hmi'],
+  id: 'giu-mat-dien', nhom: 'du-lieu', muc: 'co-ban', nhan: 'bay',
   ten: 'Giữ số liệu khi mất điện',
   tom: 'Thông số cài đặt, sản lượng phải còn sau khi tắt nguồn. **FX3U giữ sẵn vùng D200 trở lên. Xinje không giữ D**: chỉ vùng có chữ **H** mới giữ.',
   fx: { lenh: 'D200–D7999', cu: 'Vùng giữ (latch)', ts: [['D200–D511', 'Giữ, đổi được trong tham số'], ['D512–D7999', 'Luôn giữ'], ['M500–M7679', 'Bit giữ'], ['C100–C199', 'Counter giữ'], ['T250–T255', 'Timer cộng dồn giữ']] },
@@ -198,7 +198,7 @@ SOTAY.lenh.push(
   lq: ['fwrt', 'tmr-a', 'mov'], tu: ['giu', 'mat dien', 'cup dien', 'latch', 'luu', 'hd', 'nho'], ma: ['HD', 'HM', 'HC', 'HT', 'D200']
 },
 {
-  id: 'fwrt', nhom: 'du-lieu', muc: 'nang-cao', nhan: 'chi-xj', tb: ['hmi'],
+  id: 'fwrt', nhom: 'du-lieu', muc: 'nang-cao', nhan: 'chi-xj',
   ten: 'Ghi vào bộ nhớ Flash (FWRT)',
   tom: 'Xinje có vùng **FD** lưu vĩnh viễn (kể cả khi hết pin). Ghi vào bằng lệnh `FWRT`, **chỉ ghi khi cần** (bấm nút Lưu), không ghi liên tục.',
   fx: null,
