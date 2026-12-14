@@ -1,20 +1,26 @@
 # Nhật ký thay đổi
 
-Ghi lại mỗi bản đã sửa và nâng cấp những gì. Số bản (v4, v5…) trùng với `PHIEN_BAN` trong `sw.js`.
+Ghi lại mỗi bản đã sửa và nâng cấp những gì.
+
+**Cách đánh số:** số đầu là **đợt**, số sau là lần sửa trong đợt đó.
+- **v1.x** = đợt 1 (Tra lệnh, Thiết bị, Đối chiếu). Mỗi lần kiểm tra, sửa lỗi, nâng cấp: v1.0 → v1.1 → v1.2…
+- **v2.0** = khi bắt đầu đợt 2 (Học). Đợt 1 phải sửa xong hoàn chỉnh trước.
+- Số bản trùng với `PHIEN_BAN` trong `sw.js` (ví dụ `sotay-v1.2`).
+- Bản v4, v5, v6 trong lịch sử commit là cách đánh số cũ: v4 = v1.0, v5 = v1.1, v6 = v1.2.
 
 **Cách đọc:** mỗi lỗi đã sửa ghi **sai thế nào → đúng ra sao**, kèm nguồn (tên manual, trang). Số trang là thứ tự trang trong file PDF.
 
 ---
 
-## v6, v7: 14/12/2026
+## v1.2: 14/12/2026
 
-- v6: thêm file nhật ký thay đổi này.
-- v6: trang chủ app có ô **"Có gì mới ở bản này"**, bấm vào là tới trang vừa sửa.
-- v7: sửa ngày ghi sai (15/12 → 14/12) trong ô "Có gì mới" và nhật ký.
+- Thêm file nhật ký thay đổi này.
+- Trang chủ app có ô **"Có gì mới ở bản này"**, bấm vào là tới trang vừa sửa.
+- Đổi cách đánh số bản sang v1.x cho đợt 1 (xem đầu trang).
 
 ---
 
-## v5: 14/12/2026 (nâng cấp trang Thiết bị và sửa lỗi số liệu)
+## v1.1: 14/12/2026 (nâng cấp trang Thiết bị và sửa lỗi số liệu)
 
 ### Nâng cấp
 
@@ -79,7 +85,7 @@ Ghi lại mỗi bản đã sửa và nâng cấp những gì. Số bản (v4, v5
 
 ---
 
-## v4: 13/12/2026 (bản đầu đăng lên GitHub)
+## v1.0: 13/12/2026 (bản đầu đăng lên GitHub)
 
 - 55 lệnh, mỗi lệnh có cú pháp FX3U và Xinje đặt cạnh nhau, ladder ví dụ, dạng lệnh IL, lỗi hay gặp.
 - 26 lệnh cơ bản có ladder mô phỏng bấm thử được.
